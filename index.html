@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>DMart Inventory | Control Center</title><link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <div class="app-shell">
+<aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">D</div>
+    <div><b>DMART</b>
+        <small>INVENTORY SUITE</small>
+    </div>
+</div>
+<div class="store-pill">
+    <span class="live-dot">
+    </span> STORE CONTROL CENTER</div>
+<div class="nav-label">WORKSPACE</div>
+<nav>
+<button class="nav-item active" data-page="dashboard">
+    <span>▦</span> Dashboard</button>
+<button class="nav-item" data-page="products">
+    <span>▤</span> Products <em id="navProductCount">06</em>
+</button>
+<button class="nav-item" data-page="stock">
+    <span>⇅</span> Stock control</button>
+<button class="nav-item" data-page="sales">
+    <span>▧</span> Sales & billing</button>
+<button class="nav-item" data-page="suppliers">
+    <span>♙</span> Suppliers</button>
+<button class="nav-item" data-page="reports">
+    <span>▥</span> Reports</button>
+</nav>
+<div class="sidebar-bottom">
+    <div class="help-card"><div class="help-icon">✦
+    </div><b>Need a hand?</b><p>Manage your store operations with confidence.</p>
+    <span>INVENTORY SUPPORT ↗</span></div><div class="profile"><div class="avatar">AD</div><div><b>Store Admin</b>
+        <small>Administrator</small>
+    </div>
+    <span class="profile-dots">•••</span>
+</div></div></aside>
+<main class="main">
+    <header class="topbar">
+        <div class="top-left">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <div><div class="crumb">Workspace <span>/</span> <b id="crumb">Dashboard</b></div>
+            <h1 id="pageTitle">Good afternoon, Admin <span>✦</span></h1></div></div><div class="top-actions"><div class="date-chip">◷ <span id="todayDate"></span></div><button class="icon-btn" title="Notifications" id="notifyBtn">♧<i></i></button><div class="top-avatar">AD</div></div></header>
+<section id="dashboardPage" class="page active">
+<div class="welcome-row"><div><p class="eyebrow">STORE OVERVIEW</p><h2>Your business at a glance.</h2><p class="muted">Here’s what’s happening with your inventory today.</p></div><div class="welcome-actions"><button class="btn btn-light" onclick="exportData()">↓ Export data</button><button class="btn btn-primary" onclick="openProductModal()">＋ Add product</button></div></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top"><span>Total products</span><span class="stat-icon violet">▤</span></div><strong id="statProducts">—</strong><small><span class="positive">●</span> Active catalog items</small></div>
+<div class="stat-card"><div class="stat-top"><span>Stock units</span><span class="stat-icon blue">▦</span></div><strong id="statUnits">—</strong><small>Across all product categories</small></div>
+<div class="stat-card"><div class="stat-top"><span>Inventory value</span><span class="stat-icon orange">₹</span></div><strong id="statValue">—</strong><small>Based on purchase cost</small></div>
+<div class="stat-card"><div class="stat-top"><span>Low stock alerts</span><span class="stat-icon red">⚑</span></div><strong id="statLow">—</strong><small><span class="warning-text">Needs attention</span></small></div></div>
+<div class="dashboard-grid"><div class="panel sales-panel"><div class="panel-head"><div><h3>Sales performance</h3><p>Revenue snapshot · Last 7 days</p></div><span class="tag">THIS WEEK</span></div><div class="chart-summary"><div><small>Today's revenue</small><strong id="todayRevenue">₹0</strong></div><div><small>Orders today</small><strong id="todayOrders">0</strong></div><div><small>Estimated profit*</small><strong id="profit">₹0</strong></div></div><div class="bar-chart" id="salesChart"></div><div class="chart-foot"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></div>
+<div class="panel alert-panel"><div class="panel-head"><div><h3>Stock watch</h3><p>Products that need a restock</p></div><button class="text-btn" onclick="navigate('stock')">View all ↗</button></div><div id="lowStockList" class="alert-list"></div></div></div>
+<div class="panel table-panel"><div class="panel-head"><div><h3>Recently added products</h3><p>Latest updates in your catalog</p></div><button class="text-btn" onclick="navigate('products')">View catalog ↗</button></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>CATEGORY</th><th>PRICE</th><th>STOCK STATUS</th></tr></thead><tbody id="recentProducts"></tbody></table></div></div>
+</section>
+<section id="productsPage" class="page"><div class="section-head"><div><p class="eyebrow">CATALOG MANAGEMENT</p><h2>Product inventory</h2><p class="muted">Manage products, pricing and availability.</p></div><button class="btn btn-primary" onclick="openProductModal()">＋ Add new product</button></div><div class="toolbar"><div class="search-box">⌕ <input id="productSearch" placeholder="Search product, SKU or category..."></div><select id="categoryFilter"><option value="">All categories</option><option>Grocery</option><option>Dairy</option><option>Snacks</option><option>Beverages</option><option>Personal Care</option></select><button class="btn btn-light" onclick="loadProducts()">↻ Refresh</button></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>PRODUCT DETAILS</th><th>SKU</th><th>CATEGORY</th><th>SELL PRICE</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="productsTable"></tbody></table></div></div></section>
+<section id="stockPage" class="page"><div class="section-head"><div><p class="eyebrow">INVENTORY OPERATIONS</p><h2>Stock control</h2><p class="muted">Track stock-in, stock-out and movement history.</p></div><button class="btn btn-primary" onclick="openStockModal()">⇅ Update stock</button></div><div class="stats-grid compact"><div class="stat-card"><span>Low stock items</span><strong id="stockLowCount">0</strong><small>At or below reorder level</small></div><div class="stat-card"><span>Healthy stock items</span><strong id="healthyCount">0</strong><small>Above reorder level</small></div><div class="stat-card"><span>Stock movements</span><strong id="movementCount">0</strong><small>Recorded adjustments</small></div></div><div class="panel table-panel"><div class="panel-head"><div><h3>Stock movement history</h3><p>Latest inventory transactions</p></div></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>TYPE</th><th>QUANTITY</th><th>NOTE</th><th>DATE & TIME</th></tr></thead><tbody id="movementTable"></tbody></table></div></div></section>
+<section id="salesPage" class="page"><div class="section-head"><div><p class="eyebrow">POINT OF SALE</p><h2>Sales & billing</h2><p class="muted">Create a quick sale and automatically deduct stock.</p></div></div><div class="pos-layout"><div class="panel pos-form"><h3>Quick checkout</h3><p class="muted">Record a counter sale</p><label>Choose product<select id="saleProduct"></select></label><label>Quantity<input type="number" min="1" value="1" id="saleQty"></label><div class="bill-total"><span>Estimated total</span><strong id="saleTotal">₹0.00</strong></div><button class="btn btn-primary full" onclick="createSale()">Complete sale →</button><p class="tiny-note">Stock is updated automatically after successful sale.</p></div><div class="panel table-panel"><div class="panel-head"><div><h3>Recent transactions</h3><p>Sales history</p></div><button class="btn btn-light" onclick="exportData()">↓ Export</button></div><div class="table-wrap"><table><thead><tr><th>INVOICE</th><th>PRODUCT</th><th>QTY</th><th>TOTAL</th><th>DATE</th></tr></thead><tbody id="salesTable"></tbody></table></div></div></div></section>
+<section id="suppliersPage" class="page"><div class="section-head"><div><p class="eyebrow">VENDOR DIRECTORY</p><h2>Supplier management</h2><p class="muted">Keep your supplier contacts organized.</p></div><button class="btn btn-primary" onclick="openSupplierModal()">＋ Add supplier</button></div><div id="supplierGrid" class="supplier-grid"></div></section>
+<section id="reportsPage" class="page"><div class="section-head"><div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h2>Reports & analytics</h2><p class="muted">A clear view of your current inventory position.</p></div><button class="btn btn-primary" onclick="exportData()">↓ Download backup</button></div><div class="stats-grid"><div class="stat-card"><span>Total products</span><strong id="reportProducts">0</strong></div><div class="stat-card"><span>Inventory cost value</span><strong id="reportValue">₹0</strong></div><div class="stat-card"><span>Units in stock</span><strong id="reportUnits">0</strong></div><div class="stat-card"><span>Sales transactions</span><strong id="reportSales">0</strong></div></div><div class="panel table-panel"><div class="panel-head"><div><h3>Category distribution</h3><p>Product count by category</p></div></div><div id="categoryBars" class="category-bars"></div></div></section>
+<footer>© 2026 DMart Inventory Suite <span>Built for smarter store operations</span></footer></main></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><div><p class="eyebrow">INVENTORY WORKSPACE</p><h3 id="modalTitle">Add product</h3></div><button class="close-btn" onclick="closeModal()">×</button></div><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit" id="modalSubmit">Save changes</button></div></form></div></div>
+<div class="toast" id="toast"></div><script src="app.js"></script></body></html>

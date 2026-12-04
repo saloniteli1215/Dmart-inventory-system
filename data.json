@@ -1,0 +1,282 @@
+{
+  "products": [
+    {
+      "id": 7,
+      "name": "Sunflower Oil",
+      "sku": "DM001",
+      "category": "Grocery",
+      "price": 150,
+      "cost": 125,
+      "stock": 28,
+      "minStock": 5,
+      "expiry": "2027-11-21",
+      "supplier": "ABC Suppliers"
+    },
+    {
+      "id": 1,
+      "name": "Aashirvaad Atta",
+      "sku": "GRC-1001",
+      "category": "Grocery",
+      "price": 265,
+      "cost": 220,
+      "stock": 1,
+      "minStock": 15,
+      "expiry": "2027-05-20",
+      "supplier": "ITC Foods"
+    },
+    {
+      "id": 2,
+      "name": "Amul Taaza Milk",
+      "sku": "DRY-2001",
+      "category": "Dairy",
+      "price": 28,
+      "cost": 23,
+      "stock": 8,
+      "minStock": 20,
+      "expiry": "2026-11-25",
+      "supplier": "Amul"
+    },
+    {
+      "id": 3,
+      "name": "Tata Salt",
+      "sku": "GRC-1002",
+      "category": "Grocery",
+      "price": 28,
+      "cost": 20,
+      "stock": 165,
+      "minStock": 25,
+      "expiry": "2028-01-10",
+      "supplier": "Tata Consumer"
+    },
+    {
+      "id": 4,
+      "name": "Maggi Noodles",
+      "sku": "SNA-3001",
+      "category": "Snacks",
+      "price": 14,
+      "cost": 10,
+      "stock": 165,
+      "minStock": 20,
+      "expiry": "2027-03-15",
+      "supplier": "Nestle"
+    },
+    {
+      "id": 5,
+      "name": "Coca-Cola 750ml",
+      "sku": "BEV-4001",
+      "category": "Beverages",
+      "price": 40,
+      "cost": 30,
+      "stock": 3,
+      "minStock": 18,
+      "expiry": "2027-02-01",
+      "supplier": "HCCB"
+    },
+    {
+      "id": 6,
+      "name": "Dove Soap",
+      "sku": "PER-5001",
+      "category": "Personal Care",
+      "price": 55,
+      "cost": 42,
+      "stock": 92,
+      "minStock": 20,
+      "expiry": "2028-06-01",
+      "supplier": "HUL"
+    }
+  ],
+  "sales": [
+    {
+      "id": 1007,
+      "productId": 6,
+      "productName": "Dove Soap",
+      "qty": 5,
+      "total": 275,
+      "date": "2026-11-21T12:33:19.475Z"
+    },
+    {
+      "id": 1006,
+      "productId": 5,
+      "productName": "Coca-Cola 750ml",
+      "qty": 9,
+      "total": 360,
+      "date": "2026-11-21T12:33:12.220Z"
+    },
+    {
+      "id": 1005,
+      "productId": 1,
+      "productName": "Aashirvaad Atta",
+      "qty": 8,
+      "total": 2120,
+      "date": "2026-11-21T12:32:57.750Z"
+    },
+    {
+      "id": 1004,
+      "productId": 3,
+      "productName": "Tata Salt",
+      "qty": 7,
+      "total": 196,
+      "date": "2026-11-21T12:32:36.097Z"
+    },
+    {
+      "id": 1003,
+      "productId": 1,
+      "productName": "Aashirvaad Atta",
+      "qty": 6,
+      "total": 1590,
+      "date": "2026-11-21T12:32:25.471Z"
+    },
+    {
+      "id": 1001,
+      "productId": 1,
+      "productName": "Aashirvaad Atta",
+      "qty": 2,
+      "total": 530,
+      "date": "2026-11-21T09:58:39.733Z"
+    },
+    {
+      "id": 1002,
+      "productId": 4,
+      "productName": "Maggi Noodles",
+      "qty": 10,
+      "total": 140,
+      "date": "2026-11-20T09:58:39.735Z"
+    }
+  ],
+  "movements": [
+    {
+      "id": 10,
+      "productId": 6,
+      "productName": "Dove Soap",
+      "type": "out",
+      "qty": 5,
+      "date": "2026-11-21T12:33:19.475Z",
+      "note": "POS sale"
+    },
+    {
+      "id": 9,
+      "productId": 5,
+      "productName": "Coca-Cola 750ml",
+      "type": "out",
+      "qty": 9,
+      "date": "2026-11-21T12:33:12.220Z",
+      "note": "POS sale"
+    },
+    {
+      "id": 8,
+      "productId": 1,
+      "productName": "Aashirvaad Atta",
+      "type": "out",
+      "qty": 8,
+      "date": "2026-11-21T12:32:57.750Z",
+      "note": "POS sale"
+    },
+    {
+      "id": 7,
+      "productId": 3,
+      "productName": "Tata Salt",
+      "type": "out",
+      "qty": 7,
+      "date": "2026-11-21T12:32:36.097Z",
+      "note": "POS sale"
+    },
+    {
+      "id": 6,
+      "productId": 1,
+      "productName": "Aashirvaad Atta",
+      "type": "out",
+      "qty": 6,
+      "date": "2026-11-21T12:32:25.471Z",
+      "note": "POS sale"
+    },
+    {
+      "id": 5,
+      "productId": 1,
+      "productName": "Aashirvaad Atta",
+      "type": "out",
+      "qty": 27,
+      "date": "2026-11-21T12:24:00.148Z",
+      "note": "products sold to customers"
+    },
+    {
+      "id": 4,
+      "productId": 7,
+      "productName": "Sunflower Oil",
+      "type": "out",
+      "qty": 22,
+      "date": "2026-11-21T12:23:16.055Z",
+      "note": "stock purchased from supplier"
+    },
+    {
+      "id": 3,
+      "productId": 3,
+      "productName": "Tata Salt",
+      "type": "out",
+      "qty": 18,
+      "date": "2026-11-21T12:14:00.476Z",
+      "note": "products sold to customers"
+    },
+    {
+      "id": 2,
+      "productId": 4,
+      "productName": "Maggi Noodles",
+      "type": "in",
+      "qty": 100,
+      "date": "2026-11-21T12:12:15.846Z",
+      "note": "stock purchased from supplier"
+    },
+    {
+      "id": 1,
+      "productId": 6,
+      "productName": "Dove Soap",
+      "type": "in",
+      "qty": 22,
+      "date": "2026-11-21T12:10:51.575Z",
+      "note": "New stock received from supplier"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 6,
+      "name": "P&G india",
+      "contact": "5636863242",
+      "email": "pgindia@example.com",
+      "category": "personal care"
+    },
+    {
+      "id": 5,
+      "name": "Britannia industries",
+      "contact": "6546778544",
+      "email": "britannia@example.com",
+      "category": "Grocery"
+    },
+    {
+      "id": 4,
+      "name": "Nestle India",
+      "contact": "9876543210",
+      "email": "supplier@nestle",
+      "category": "Grocery"
+    },
+    {
+      "id": 1,
+      "name": "ITC Foods",
+      "contact": "1800-425-4444",
+      "email": "orders@itc.example",
+      "category": "Grocery"
+    },
+    {
+      "id": 2,
+      "name": "Amul",
+      "contact": "1800-258-3333",
+      "email": "supply@amul.example",
+      "category": "Dairy"
+    },
+    {
+      "id": 3,
+      "name": "Hindustan Unilever",
+      "contact": "1800-102-2221",
+      "email": "sales@hul.example",
+      "category": "Personal Care"
+    }
+  ]
+}
